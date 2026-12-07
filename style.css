@@ -1,0 +1,36 @@
+:root{color-scheme:dark;--c:#2de2ff;--bg:#02070d;--panel:rgba(10,30,45,.55);--txt:#cfefff;--dim:#6b97ad;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at center,#06202e 0%,var(--bg) 70%);color:var(--txt);font-family:"Segoe UI",system-ui,sans-serif;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(45,226,255,.025) 3px 4px);pointer-events:none}
+.app{height:100%;display:grid;grid-template-columns:240px 1fr 300px;grid-template-rows:1fr auto;gap:14px;padding:14px}
+.panel{background:var(--panel);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:6px;padding:14px;position:relative;overflow:hidden;box-shadow:0 0 18px color-mix(in srgb,var(--c) 15%,transparent) inset}
+.panel h3{margin:0 0 10px;font-size:11px;letter-spacing:.25em;color:var(--c);font-weight:600}
+.clock{font:300 38px "Courier New",monospace;color:var(--c);text-shadow:0 0 12px var(--c)}
+.date{color:var(--dim);font-size:12px;letter-spacing:.1em;margin-bottom:16px}
+.row{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px dashed rgba(45,226,255,.15)}
+.row b{color:var(--c);font-family:"Courier New",monospace;font-weight:400}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:0}
+.orb{width:min(46vh,340px);aspect-ratio:1;position:relative;cursor:pointer}
+.orb svg{width:100%;height:100%;overflow:visible}
+.r1{animation:spin 22s linear infinite}.r2{animation:spin 14s linear infinite reverse}.r3{animation:spin 8s linear infinite}
+.r1,.r2,.r3{transform-origin:150px 150px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{transform-origin:150px 150px;animation:beat 3s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.06)}}
+.orb.listening .core{animation:beat .8s ease-in-out infinite}
+.orb.listening{--c:#ffd23d}
+.orb.speaking .core{animation:beat .35s ease-in-out infinite}
+.orb svg *{stroke:var(--c);transition:stroke .4s}
+.status{letter-spacing:.4em;font-size:12px;color:var(--c);text-shadow:0 0 8px var(--c)}
+.log{display:flex;flex-direction:column;min-height:0}
+#log{flex:1;overflow-y:auto;font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:8px}
+.m{padding:6px 9px;border-left:2px solid var(--dim);background:rgba(0,0,0,.25)}
+.m.j{border-color:var(--c)}.m.j::before{content:"JARVIS ";color:var(--c);font-size:10px;letter-spacing:.2em}
+.m.u::before{content:"YOU ";color:var(--dim);font-size:10px;letter-spacing:.2em}
+.bar{grid-column:1/-1;display:flex;gap:10px}
+.bar input{flex:1;background:var(--panel);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);color:var(--txt);padding:13px 14px;font-size:15px;border-radius:6px;outline:none;font-family:inherit}
+.bar input:focus{box-shadow:0 0 14px color-mix(in srgb,var(--c) 50%,transparent)}
+.bar button{background:transparent;color:var(--c);border:1px solid var(--c);padding:0 20px;border-radius:6px;cursor:pointer;letter-spacing:.15em;font-size:12px}
+.bar button:hover,.bar button.on{background:var(--c);color:#02070d}
+@media(max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;overflow-y:auto}body{overflow:auto}.orb{width:200px}.log{min-height:200px}}

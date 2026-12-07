@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>J.A.R.V.I.S.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <div class="panel">
+    <h3>SYSTEM</h3>
+    <div class="clock" id="clock">--:--:--</div>
+    <div class="date" id="date"></div>
+    <div class="row">POWER<b id="bat">--</b></div>
+    <div class="row">NETWORK<b id="net">--</b></div>
+    <div class="row">CPU CORES<b id="cpu">--</b></div>
+    <div class="row">MEMORY<b id="mem">--</b></div>
+    <div class="row">DISPLAY<b id="scr">--</b></div>
+    <div class="row">UPTIME<b id="up">00:00</b></div>
+    <div class="row">VOICE<b id="voice">ON</b></div>
+  </div>
+
+  <div class="center">
+    <div class="orb" id="orb" title="Click to talk">
+      <svg viewBox="0 0 300 300" fill="none">
+        <g class="r1"><circle cx="150" cy="150" r="140" stroke-width="2" stroke-dasharray="4 10"/><circle cx="150" cy="150" r="146" stroke-width=".6"/></g>
+        <g class="r2"><circle cx="150" cy="150" r="115" stroke-width="5" stroke-dasharray="70 30 20 30" opacity=".8"/></g>
+        <g class="r3"><circle cx="150" cy="150" r="90" stroke-width="1.5" stroke-dasharray="2 6"/><path d="M150 52v18M150 230v18M52 150h18M230 150h18" stroke-width="3"/></g>
+        <g class="core"><circle cx="150" cy="150" r="58" stroke-width="2" fill="rgba(45,226,255,.07)"/><circle cx="150" cy="150" r="38" stroke-width="3"/><polygon points="150,118 178,134 178,166 150,182 122,166 122,134" stroke-width="2"/><circle cx="150" cy="150" r="10" fill="currentColor" style="fill:var(--c)"/></g>
+      </svg>
+    </div>
+    <div class="status" id="status">ONLINE</div>
+  </div>
+
+  <div class="panel log">
+    <h3>COMMUNICATIONS</h3>
+    <div id="log"></div>
+  </div>
+
+  <div class="bar">
+    <input id="in" placeholder="Type a command, or press MIC and say &quot;Jarvis, what time is it?&quot;" autocomplete="off">
+    <button id="mic">MIC</button>
+    <button id="send">SEND</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
